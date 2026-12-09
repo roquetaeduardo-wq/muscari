@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f4ef;
+  --ink: #141312;
+  --soft: #625c54;
+  --paper: #ffffff;
+  --line: #ddd6ca;
+  --blush: #ede6de;
+  --accent: #7a1e2e;
+  --noir: #141312;
+  --ivory: #f4efe8;
+  --serif: "Bodoni Moda", Didot, "Bodoni 72", "Times New Roman", serif;
+  --sans: "Plus Jakarta Sans", "Helvetica Neue", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--serif);
+}
+
+.font-sans-ui {
+  font-family: var(--sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--serif);
+  font-size: 3.7em;
+  line-height: 0.82;
+  padding: 3px 5px 0 0;
+  color: var(--ink);
+}
+
+/* Botanical SVG bloom & stem animations */
+.anim-botanical .bl {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloom-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 75ms + 120ms);
+}
+
+.anim-botanical path[stroke] {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: stem-draw 1.1s ease forwards;
+}
+
+@keyframes bloom-in {
+  from {
+    transform: scale(0.2) rotate(-35deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes stem-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes card-flash {
+  0% {
+    background-color: rgba(122, 30, 46, 0.14);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.ficha-flash {
+  animation: card-flash 1.1s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .anim-botanical path[stroke] {
+    stroke-dashoffset: 0;
+  }
+}

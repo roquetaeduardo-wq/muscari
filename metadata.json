@@ -1,0 +1,6 @@
+{
+  "name": "Muscari Decor",
+  "description": "Arte floral a la medida a domicilio y objetos de decoración para el hogar en México — muscari.mx.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
